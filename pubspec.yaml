@@ -7,8 +7,16 @@ environment:
   sdk: ^3.8.1
 
 dependencies:
+  ffi: ^2.1.4
   flutter:
     sdk: flutter
+  get: ^4.7.3
+  google_fonts: ^6.3.2
+  msix: ^3.16.12
+  package_info_plus: ^9.0.0
+  shared_preferences: ^2.5.3
+  url_launcher: ^6.3.2
+  window_manager: ^0.5.1
 
 dev_dependencies:
   flutter_test:
