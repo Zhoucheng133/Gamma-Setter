@@ -11,7 +11,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await windowManager.ensureInitialized();
   WindowOptions windowOptions = WindowOptions(
-    size: Size(800, 600),
+    size: Size(500, 400),
     center: true,
     backgroundColor: Colors.transparent,
     skipTaskbar: false,
@@ -54,6 +54,7 @@ class _MainAppState extends State<MainApp> {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate
       ],
+      debugShowCheckedModeBanner: false,
       translations: MainTranslations(),
       locale: controller.lang.value.locale, 
       supportedLocales: supportedLocales.map((item)=>item.locale).toList(), 
