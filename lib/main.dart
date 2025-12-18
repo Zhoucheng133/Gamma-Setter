@@ -5,6 +5,7 @@ import 'package:gamma_setter/lang/en_us.dart';
 import 'package:gamma_setter/lang/zh_cn.dart';
 import 'package:gamma_setter/main_view.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:window_manager/window_manager.dart';
 
 Future<void> main() async {
@@ -48,6 +49,7 @@ class _MainAppState extends State<MainApp> {
 
   @override
   Widget build(BuildContext context) {
+    final brightness = MediaQuery.of(context).platformBrightness; 
     return GetMaterialApp(
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,
@@ -57,6 +59,19 @@ class _MainAppState extends State<MainApp> {
       debugShowCheckedModeBanner: false,
       translations: MainTranslations(),
       locale: controller.lang.value.locale, 
+      theme: brightness==Brightness.dark ? ThemeData.dark().copyWith(
+        textTheme: GoogleFonts.notoSansScTextTheme().apply(
+          bodyColor: Colors.white,
+          displayColor: Colors.white, 
+        ),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.grey,
+          brightness: Brightness.dark,
+        ),
+      ) : ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.grey),
+        textTheme: GoogleFonts.notoSansScTextTheme(),
+      ),
       supportedLocales: supportedLocales.map((item)=>item.locale).toList(), 
       fallbackLocale: Locale('en', 'US'), 
       home: Scaffold(
