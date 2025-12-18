@@ -1,4 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:gamma_setter/controllers/controller.dart';
+import 'package:gamma_setter/lang/en_us.dart';
+import 'package:gamma_setter/lang/zh_cn.dart';
+import 'package:gamma_setter/main_view.dart';
+import 'package:get/get.dart';
 import 'package:window_manager/window_manager.dart';
 
 Future<void> main() async {
@@ -10,24 +16,50 @@ Future<void> main() async {
     backgroundColor: Colors.transparent,
     skipTaskbar: false,
     titleBarStyle: TitleBarStyle.hidden,
+    title: 'Gamma Setter',
   );
   windowManager.waitUntilReadyToShow(windowOptions, () async {
+    await windowManager.setResizable(false);
     await windowManager.show();
     await windowManager.focus();
   });
+  final controller=Get.put(Controller()); 
+  await controller.init();
   runApp(const MainApp());
 }
 
-class MainApp extends StatelessWidget {
+class MainTranslations extends Translations {
+  @override
+  Map<String, Map<String, String>> get keys => {
+    'en_US': enUS,
+    'zh_CN': zhCN,
+  };
+}
+
+class MainApp extends StatefulWidget {
   const MainApp({super.key});
 
   @override
+  State<MainApp> createState() => _MainAppState();
+}
+
+class _MainAppState extends State<MainApp> {
+  final controller=Get.find<Controller>();
+
+  @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return GetMaterialApp(
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate
+      ],
+      translations: MainTranslations(),
+      locale: controller.lang.value.locale, 
+      supportedLocales: supportedLocales.map((item)=>item.locale).toList(), 
+      fallbackLocale: Locale('en', 'US'), 
       home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
-        ),
+        body: MainView()
       ),
     );
   }
