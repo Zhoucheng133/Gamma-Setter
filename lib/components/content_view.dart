@@ -43,8 +43,6 @@ class _ContentViewState extends State<ContentView> {
                     onChanged: (value){
                       double fixedValue = double.parse(value.toStringAsFixed(2));
                       controller.gamma.value = fixedValue;
-                    },
-                    onChangeEnd: (value){
                       controller.updateGamma();
                     },
                   ),
