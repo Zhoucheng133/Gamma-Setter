@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gamma_setter/components/dialogs.dart';
 import 'package:gamma_setter/controllers/controller.dart';
 import 'package:get/get.dart';
 
@@ -16,38 +17,86 @@ class _ContentViewState extends State<ContentView> {
   @override
   Widget build(BuildContext context) {
     return Obx(()=>
-      Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+      Stack(
         children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20.0),
-            child: SliderTheme(
-              data: SliderThemeData(
-                overlayColor: Colors.transparent,
-                overlayShape: const RoundSliderOverlayShape(overlayRadius: 0.0),
-                trackHeight: 3,
-                thumbShape: const RoundSliderThumbShape(
-                  enabledThumbRadius: 10,
-                  elevation: 0,
-                  pressedElevation: 0,
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                child: SliderTheme(
+                  data: SliderThemeData(
+                    overlayColor: Colors.transparent,
+                    overlayShape: const RoundSliderOverlayShape(overlayRadius: 0.0),
+                    trackHeight: 3,
+                    thumbShape: const RoundSliderThumbShape(
+                      enabledThumbRadius: 10,
+                      elevation: 0,
+                      pressedElevation: 0,
+                    ),
+                  ),
+                  child: Slider(
+                    value: controller.gamma.value, 
+                    max: 5,
+                    min: -5,
+                    divisions: 20,
+                    onChanged: (value){
+                      controller.gamma.value = value;
+                    },
+                    onChangeEnd: (value){
+                      // 修改gamma
+                    },
+                  ),
                 ),
               ),
-              child: Slider(
-                value: controller.gamma.value, 
-                max: 5,
-                min: -5,
-                divisions: 20,
-                onChanged: (value){
-                  controller.gamma.value = value;
-                },
-                onChangeEnd: (value){
-                  // 修改gamma
-                },
-              ),
-            ),
+              const SizedBox(height: 10,),
+              Text(controller.gamma.value.toStringAsFixed(2))
+            ],
           ),
-          const SizedBox(height: 10,),
-          Text(controller.gamma.value.toStringAsFixed(2))
+          Positioned(
+            right: 20,
+            bottom: 20,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(20),
+                        bottomLeft: Radius.circular(20)
+                      )
+                    )
+                  ),
+                  onPressed: (){
+                
+                  }, 
+                  child: Icon(Icons.refresh_rounded)
+                ),
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    shape: RoundedRectangleBorder()
+                  ),
+                  onPressed: ()=>showAbout(context), 
+                  child: Icon(Icons.info_rounded)
+                ),
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.only(
+                        topRight: Radius.circular(20),
+                        bottomRight: Radius.circular(20)
+                      )
+                    )
+                  ),
+                  onPressed: (){
+                
+                  }, 
+                  child: Icon(Icons.translate_rounded)
+                ),
+              ],
+            )
+          )
         ],
       ),
     );

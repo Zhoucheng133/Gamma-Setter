@@ -12,7 +12,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await windowManager.ensureInitialized();
   WindowOptions windowOptions = WindowOptions(
-    size: Size(500, 400),
+    size: Size(500, 450),
     center: true,
     backgroundColor: Colors.transparent,
     skipTaskbar: false,
