@@ -7,8 +7,6 @@ environment:
   sdk: ^3.8.1
 
 dependencies:
-  flutter_localizations:
-    sdk: flutter
   ffi: ^2.1.4
   flutter:
     sdk: flutter

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -11,7 +10,7 @@ Future<void> showAbout(BuildContext context) async {
     showDialog(
       context: context, 
       builder: (BuildContext context)=>AlertDialog(
-        title: Text('about'.tr),
+        title: Text('About'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -56,7 +55,7 @@ Future<void> showAbout(BuildContext context) async {
                     Padding(
                       padding: const EdgeInsets.only(bottom: 2),
                       child: Text(
-                        'projectURL'.tr,
+                        'Project Link',
                         style: GoogleFonts.notoSansSc(
                           fontSize: 13,
                         ),
@@ -87,7 +86,7 @@ Future<void> showAbout(BuildContext context) async {
                     Padding(
                       padding: const EdgeInsets.only(bottom: 2),
                       child: Text(
-                        'license'.tr,
+                        'License',
                         style: GoogleFonts.notoSansSc(
                           fontSize: 13,
                         ),
@@ -104,7 +103,7 @@ Future<void> showAbout(BuildContext context) async {
             onPressed: (){
               Navigator.pop(context);
             }, 
-            child: Text('ok'.tr)
+            child: Text('Ok')
           )
         ],
       ),

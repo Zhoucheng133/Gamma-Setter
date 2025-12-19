@@ -77,13 +77,6 @@ class _ContentViewState extends State<ContentView> {
                 ),
                 FilledButton(
                   style: FilledButton.styleFrom(
-                    shape: RoundedRectangleBorder()
-                  ),
-                  onPressed: ()=>showAbout(context), 
-                  child: Icon(Icons.info_rounded)
-                ),
-                FilledButton(
-                  style: FilledButton.styleFrom(
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.only(
                         topRight: Radius.circular(20),
@@ -91,10 +84,8 @@ class _ContentViewState extends State<ContentView> {
                       )
                     )
                   ),
-                  onPressed: (){
-                
-                  }, 
-                  child: Icon(Icons.translate_rounded)
+                  onPressed: ()=>showAbout(context), 
+                  child: Icon(Icons.info_rounded)
                 ),
               ],
             )
