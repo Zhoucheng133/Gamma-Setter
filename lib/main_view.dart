@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:gamma_setter/components/content_view.dart';
+import 'package:gamma_setter/controllers/controller.dart';
+import 'package:get/get.dart';
+import 'package:hotkey_manager/hotkey_manager.dart';
 import 'package:window_manager/window_manager.dart';
 
 class MainView extends StatefulWidget {
@@ -11,10 +15,41 @@ class MainView extends StatefulWidget {
 
 class _MainViewState extends State<MainView> with WindowListener {
 
+  final controller= Get.find<Controller>();
+
+  Future<void> initHotKey() async {
+    HotKey reduceGamma = HotKey(
+      key: PhysicalKeyboardKey.bracketLeft,
+      scope: HotKeyScope.inapp,
+    );
+    await hotKeyManager.register(
+      reduceGamma,
+      keyDownHandler: (hotKey) async {
+        double fixedValue = double.parse((controller.gamma.value-0.05).toStringAsFixed(2));
+        controller.gamma.value=fixedValue;
+        controller.updateGamma();
+      },
+    );
+
+    HotKey increaseGamma = HotKey(
+      key: PhysicalKeyboardKey.bracketRight,
+      scope: HotKeyScope.inapp,
+    );
+    await hotKeyManager.register(
+      increaseGamma,
+      keyDownHandler: (hotKey) async {
+        double fixedValue = double.parse((controller.gamma.value+0.05).toStringAsFixed(2));
+        controller.gamma.value=fixedValue;
+        controller.updateGamma();
+      },
+    );
+  }
+
   @override
   void initState() {
     super.initState();
     windowManager.addListener(this);
+    initHotKey();
   }
 
  @override
