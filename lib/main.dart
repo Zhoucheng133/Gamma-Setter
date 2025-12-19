@@ -43,7 +43,6 @@ class _MainAppState extends State<MainApp> {
     final brightness = MediaQuery.of(context).platformBrightness; 
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      locale: controller.lang.value.locale, 
       theme: brightness==Brightness.dark ? ThemeData.dark().copyWith(
         textTheme: GoogleFonts.notoSansScTextTheme().apply(
           bodyColor: Colors.white,
