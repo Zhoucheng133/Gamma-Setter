@@ -37,14 +37,15 @@ class _ContentViewState extends State<ContentView> {
                   ),
                   child: Slider(
                     value: controller.gamma.value, 
-                    max: 5,
-                    min: -5,
+                    max: 0.5,
+                    min: -0.5,
                     divisions: 20,
                     onChanged: (value){
-                      controller.gamma.value = value;
+                      double fixedValue = double.parse(value.toStringAsFixed(2));
+                      controller.gamma.value = fixedValue;
                     },
                     onChangeEnd: (value){
-                      // 修改gamma
+                      controller.updateGamma();
                     },
                   ),
                 ),
@@ -69,7 +70,8 @@ class _ContentViewState extends State<ContentView> {
                     )
                   ),
                   onPressed: (){
-                
+                    controller.gamma.value = 0.0;
+                    controller.updateGamma();
                   }, 
                   child: Icon(Icons.refresh_rounded)
                 ),
