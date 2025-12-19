@@ -20,6 +20,7 @@ dependencies:
   url_launcher: ^6.3.2
   window_manager: ^0.5.1
   font_awesome_flutter: ^10.9.1
+  hotkey_manager: ^0.2.3
 
 dev_dependencies:
   flutter_test:
