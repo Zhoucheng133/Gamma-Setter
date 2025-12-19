@@ -20,6 +20,7 @@ Future<void> main() async {
   );
   windowManager.waitUntilReadyToShow(windowOptions, () async {
     await windowManager.setResizable(false);
+    await windowManager.setPreventClose(true);
     await windowManager.show();
     await windowManager.focus();
   });
