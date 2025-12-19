@@ -18,6 +18,8 @@ List<LanguageType> get supportedLocales => [
 class Controller extends GetxController {
   Rx<LanguageType> lang=Rx(supportedLocales[0]);
 
+  RxDouble gamma=0.0.obs;
+
   late SharedPreferences prefs;
 
   Future<void> init() async {

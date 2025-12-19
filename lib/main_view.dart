@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gamma_setter/components/content_view.dart';
 import 'package:window_manager/window_manager.dart';
 
 class MainView extends StatefulWidget {
@@ -46,7 +47,7 @@ class _MainViewState extends State<MainView> with WindowListener {
             ],
           ),
         ),
-        Expanded(child: Container())
+        Expanded(child: ContentView())
       ],
     );
   }
