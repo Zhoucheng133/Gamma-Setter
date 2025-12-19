@@ -19,7 +19,7 @@ class _MainViewState extends State<MainView> with WindowListener {
 
   Future<void> initHotKey() async {
     HotKey reduceGamma = HotKey(
-      key: PhysicalKeyboardKey.bracketLeft,
+      key: PhysicalKeyboardKey.arrowLeft,
       modifiers: [HotKeyModifier.control],
       scope: HotKeyScope.inapp,
     );
@@ -36,7 +36,7 @@ class _MainViewState extends State<MainView> with WindowListener {
     );
 
     HotKey increaseGamma = HotKey(
-      key: PhysicalKeyboardKey.bracketRight,
+      key: PhysicalKeyboardKey.arrowRight,
       modifiers: [HotKeyModifier.control],
       scope: HotKeyScope.inapp,
     );
@@ -64,6 +64,16 @@ class _MainViewState extends State<MainView> with WindowListener {
   void dispose() {
     windowManager.removeListener(this);
     super.dispose();
+  }
+
+  @override
+  Future<void> onWindowClose() async {
+    bool isPreventClose = await windowManager.isPreventClose();
+    if(isPreventClose){
+      controller.gamma.value = 0.0;
+      controller.updateGamma();
+      await windowManager.destroy();
+    }
   }
 
   @override
