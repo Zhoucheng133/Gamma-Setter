@@ -49,7 +49,13 @@ class _ContentViewState extends State<ContentView> {
                 ),
               ),
               const SizedBox(height: 10,),
-              Text(controller.gamma.value.toStringAsFixed(2))
+              Text(
+                controller.gamma.value.toStringAsFixed(2),
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                )
+              )
             ],
           ),
           Positioned(
