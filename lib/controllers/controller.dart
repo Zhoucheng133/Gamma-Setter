@@ -47,4 +47,8 @@ class Controller extends GetxController {
     lang.refresh();
     Get.updateLocale(lang.value.locale);
   }
+
+  void updateGamma(){
+    print(gamma.value);
+  }
 }
