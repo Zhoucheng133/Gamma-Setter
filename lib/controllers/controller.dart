@@ -1,27 +1,22 @@
-import 'dart:ui';
-
+import 'dart:ffi';
 import 'package:get/get.dart';
 
-class LanguageType{
-  String name;
-  Locale locale;
-
-  LanguageType(this.name, this.locale);
-}
-
-List<LanguageType> get supportedLocales => [
-  LanguageType("English", Locale("en", "US")),
-  LanguageType("简体中文", Locale("zh", "CN")),
-];
+// pub extern "C" fn set_gamma(gamma: f64)
+typedef SetGammaNative = Void Function(Double gamma);
+typedef SetGamma = void Function(double gamma);
 
 class Controller extends GetxController {
   RxDouble gamma=0.0.obs;
 
-  Future<void> init() async {
+  late DynamicLibrary dynamicLib;
+  late SetGamma setGamma;
 
+  Future<void> init() async {
+    dynamicLib = DynamicLibrary.open("core.dll");
+    setGamma = dynamicLib.lookupFunction<SetGammaNative, SetGamma>("set_gamma");
   }
 
   void updateGamma(){
-    print(gamma.value);
+    setGamma(gamma.value);
   }
 }
