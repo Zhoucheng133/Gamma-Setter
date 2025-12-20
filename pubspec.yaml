@@ -32,8 +32,8 @@ flutter:
 msix_config:
   display_name: Gamma Setter
   publisher_display_name: ZhouCheng
-  identity_name: ZhouCheng.gamma_setter
-  msix_version: 0.1.0
+  identity_name: ZhouCheng.GammaSetter
+  msix_version: 0.1.0.0
   logo_path: assets/icon.png
   trim_logo: false
   capabilities: internetClient
