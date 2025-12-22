@@ -32,6 +32,8 @@ class Controller extends GetxController {
             children: [
               Text("Drag the slider to adjust the display gamma.\nYou can also use Ctrl + ← / →."),
               const SizedBox(height: 5,),
+              Text("Lower gamma: low contrast, seems lighter.\nHigher gamma: high contrast, seems darker."),
+              const SizedBox(height: 5,),
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
