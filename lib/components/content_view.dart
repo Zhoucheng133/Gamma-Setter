@@ -15,6 +15,14 @@ class _ContentViewState extends State<ContentView> {
   final controller = Get.find<Controller>();
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.handleTips(context);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Obx(()=>
       Stack(
@@ -53,7 +61,6 @@ class _ContentViewState extends State<ContentView> {
                 controller.gamma.value.toStringAsFixed(2),
                 style: TextStyle(
                   fontSize: 20,
-                  fontWeight: FontWeight.bold,
                 )
               )
             ],
@@ -78,6 +85,15 @@ class _ContentViewState extends State<ContentView> {
                     controller.updateGamma();
                   }, 
                   child: Icon(Icons.refresh_rounded)
+                ),
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    shape: RoundedRectangleBorder()
+                  ),
+                  onPressed: ()=>controller.showTips(context), 
+                  child: Icon(
+                    Icons.help_rounded,
+                  )
                 ),
                 FilledButton(
                   style: FilledButton.styleFrom(
