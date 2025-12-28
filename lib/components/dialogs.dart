@@ -22,7 +22,6 @@ Future<void> showAbout(BuildContext context) async {
             Text(
               'Gamma Setter',
               style: TextStyle(
-                fontWeight: FontWeight.bold,
                 fontSize: 18,
               ),
             ),
