@@ -14,10 +14,18 @@ class Controller extends GetxController {
   late SetGamma setGamma;
   late SharedPreferences prefs;
 
+  RxBool stepped=RxBool(true);
+
   Future<void> init() async {
     dynamicLib = DynamicLibrary.open("core.dll");
     setGamma = dynamicLib.lookupFunction<SetGammaNative, SetGamma>("set_gamma");
     prefs = await SharedPreferences.getInstance();
+    stepped.value = prefs.getBool('stepped') ?? true;
+  }
+
+  toggleStepped() async {
+    prefs.setBool('stepped', !stepped.value);
+    stepped.value = !stepped.value;
   }
 
   void showTips(BuildContext context){

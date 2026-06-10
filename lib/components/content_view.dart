@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gamma_setter/components/dialogs.dart';
 import 'package:gamma_setter/controllers/controller.dart';
 import 'package:get/get.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ContentView extends StatefulWidget {
   const ContentView({super.key});
@@ -13,6 +14,12 @@ class ContentView extends StatefulWidget {
 class _ContentViewState extends State<ContentView> {
 
   final controller = Get.find<Controller>();
+
+  late SharedPreferences prefs;
+
+  Future<void> toggleStepped() async {
+    controller.toggleStepped();
+  }
 
   @override
   void initState() {
@@ -47,7 +54,7 @@ class _ContentViewState extends State<ContentView> {
                     value: controller.gamma.value, 
                     max: 0.5,
                     min: -0.5,
-                    divisions: 20,
+                    divisions: controller.stepped.value ? 20 : null,
                     onChanged: (value){
                       double fixedValue = double.parse(value.toStringAsFixed(2));
                       controller.gamma.value = fixedValue;
@@ -66,46 +73,71 @@ class _ContentViewState extends State<ContentView> {
             ],
           ),
           Positioned(
-            right: 20,
             bottom: 20,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
+            left: 20,
+            right: 20,
+            child: Column(
+              crossAxisAlignment: .start,
               children: [
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(20),
-                        bottomLeft: Radius.circular(20)
-                      )
+                Row(
+                  mainAxisSize: .min,
+                  children: [
+                    Checkbox(
+                      splashRadius: 0,
+                      value: controller.stepped.value, 
+                      onChanged: (val){
+                        toggleStepped();
+                      }
+                    ),
+                    GestureDetector(
+                      onTap: (){
+                        toggleStepped();
+                      },
+                      child: Text("Show step marks")
                     )
-                  ),
-                  onPressed: (){
-                    controller.gamma.value = 0.0;
-                    controller.updateGamma();
-                  }, 
-                  child: Icon(Icons.refresh_rounded)
+                  ],
                 ),
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    shape: RoundedRectangleBorder()
-                  ),
-                  onPressed: ()=>controller.showTips(context), 
-                  child: Icon(
-                    Icons.help_rounded,
-                  )
-                ),
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.only(
-                        topRight: Radius.circular(20),
-                        bottomRight: Radius.circular(20)
+                Row(
+                  mainAxisSize: .max,
+                  mainAxisAlignment: .end,
+                  children: [
+                    FilledButton(
+                      style: FilledButton.styleFrom(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(20),
+                            bottomLeft: Radius.circular(20)
+                          )
+                        )
+                      ),
+                      onPressed: (){
+                        controller.gamma.value = 0.0;
+                        controller.updateGamma();
+                      }, 
+                      child: Icon(Icons.refresh_rounded)
+                    ),
+                    FilledButton(
+                      style: FilledButton.styleFrom(
+                        shape: RoundedRectangleBorder()
+                      ),
+                      onPressed: ()=>controller.showTips(context), 
+                      child: Icon(
+                        Icons.help_rounded,
                       )
-                    )
-                  ),
-                  onPressed: ()=>showAbout(context), 
-                  child: Icon(Icons.info_rounded)
+                    ),
+                    FilledButton(
+                      style: FilledButton.styleFrom(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.only(
+                            topRight: Radius.circular(20),
+                            bottomRight: Radius.circular(20)
+                          )
+                        )
+                      ),
+                      onPressed: ()=>showAbout(context), 
+                      child: Icon(Icons.info_rounded)
+                    ),
+                  ],
                 ),
               ],
             )
