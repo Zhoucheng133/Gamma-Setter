@@ -51,6 +51,42 @@ class _MainViewState extends State<MainView> with WindowListener {
         controller.updateGamma();
       },
     );
+
+    HotKey reduceGammaBg= HotKey(
+      key: PhysicalKeyboardKey.arrowLeft,
+      modifiers: [HotKeyModifier.control, HotKeyModifier.alt],
+      scope: HotKeyScope.system,
+    );
+
+    await hotKeyManager.register(
+      reduceGammaBg,
+      keyDownHandler: (hotKey) async {
+        if(controller.gamma.value<=-0.5){
+          return;
+        }
+        double fixedValue = double.parse((controller.gamma.value-0.05).toStringAsFixed(2));
+        controller.gamma.value=fixedValue;
+        controller.updateGamma();
+      },
+    );
+
+    HotKey increaseGammaBg= HotKey(
+      key: PhysicalKeyboardKey.arrowRight,
+      modifiers: [HotKeyModifier.control, HotKeyModifier.alt],
+      scope: HotKeyScope.system,
+    );
+
+    await hotKeyManager.register(
+      increaseGammaBg,
+      keyDownHandler: (hotKey) async {
+        if(controller.gamma.value>=0.5){
+          return;
+        }
+        double fixedValue = double.parse((controller.gamma.value+0.05).toStringAsFixed(2));
+        controller.gamma.value=fixedValue;
+        controller.updateGamma();
+      },
+    );
   }
 
   @override
