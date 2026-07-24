@@ -1,4 +1,6 @@
 import 'dart:ffi';
+import 'package:ffi/ffi.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -7,18 +9,42 @@ import 'package:shared_preferences/shared_preferences.dart';
 typedef SetGammaNative = Void Function(Double gamma);
 typedef SetGamma = void Function(double gamma);
 
+// func InitOsd()
+typedef InitOsdNative = Void Function();
+typedef InitOsd = void Function();
+
+// func ShowOsd(text *C.char)
+typedef ShowOsdNative = Void Function(Pointer<Utf8> text);
+typedef ShowOsd = void Function(Pointer<Utf8> text);
+
 class Controller extends GetxController {
   RxDouble gamma=0.0.obs;
 
   late DynamicLibrary dynamicLib;
   late SetGamma setGamma;
+
+  late DynamicLibrary osdLib;
+  // late InitOsd initOsd;
+  late ShowOsd showOsd;
+
   late SharedPreferences prefs;
 
   RxBool stepped=RxBool(true);
 
+  static initOsdHandler(List params){
+    final DynamicLibrary osdLib = DynamicLibrary.open("osd.dll");
+    final initOsd = osdLib.lookupFunction<InitOsdNative, InitOsd>("InitOsd");
+    initOsd();
+  }
+
   Future<void> init() async {
     dynamicLib = DynamicLibrary.open("core.dll");
     setGamma = dynamicLib.lookupFunction<SetGammaNative, SetGamma>("set_gamma");
+
+    osdLib = DynamicLibrary.open("osd.dll");
+    showOsd = osdLib.lookupFunction<ShowOsdNative, ShowOsd>("ShowOsd");
+    compute(initOsdHandler, []);
+
     prefs = await SharedPreferences.getInstance();
     stepped.value = prefs.getBool('stepped') ?? true;
   }
@@ -72,5 +98,6 @@ class Controller extends GetxController {
 
   void updateGamma(){
     setGamma(gamma.value);
+    showOsd(gamma.value.toStringAsFixed(2).toNativeUtf8());
   }
 }
