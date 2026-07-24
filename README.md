@@ -25,15 +25,17 @@ Supports Windows only.
 
 - Use the slider to adjust the gamma.
 - Use hotkeys to adjust the gamma. (In app)
-  - `Ctrl + →` to increase the gamma.
-  - `Ctrl + ←` to decrease the gamma.
+  - `Ctrl + Alt + →` to increase the gamma.
+  - `Ctrl + Alt + ←` to decrease the gamma.
+  - `Ctrl + Alt + ↓` to reset the gamma.
 - One click to reset the gamma.
 - Auto reset the gamma when closed.
 
 ## Build on Your PC
 
-You should install Rust and Flutter on your PC.
+You should install Rust, go and Flutter on your PC.
 
 1. Build the core module following the instructions in [Gamma-Setter-Core](https://github.com/Zhoucheng133/Gamma-Setter-Core).
-2. Build the app with the command `flutter build windows`.
-3. Copy the core module to the output directory and rename it to `core.dll`.
+2. Build the core module following the instructions in [Windows-OSD](https://github.com/Zhoucheng133/Windows-OSD).
+3. Replace `windows/core.dll` (from Gamma-Setter-Core) and `windows/osd.dll` (from Windows-OSD)
+4. Build the app with the command `flutter build windows`.
