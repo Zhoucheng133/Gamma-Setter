@@ -19,9 +19,9 @@ class _MainViewState extends State<MainView> with WindowListener {
 
   Future<void> initHotKey() async {
     HotKey resetGamma = HotKey(
-      key: PhysicalKeyboardKey.keyR,
+      key: PhysicalKeyboardKey.arrowDown,
       modifiers: [HotKeyModifier.control, HotKeyModifier.alt],
-      scope: HotKeyScope.inapp,
+      scope: HotKeyScope.system,
     );
     await hotKeyManager.register(
       resetGamma,
