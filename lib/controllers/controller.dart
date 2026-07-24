@@ -30,6 +30,7 @@ class Controller extends GetxController {
   late SharedPreferences prefs;
 
   RxBool stepped=RxBool(true);
+  RxBool osd=RxBool(true);
 
   static initOsdHandler(List params){
     final DynamicLibrary osdLib = DynamicLibrary.open("osd.dll");
@@ -47,11 +48,17 @@ class Controller extends GetxController {
 
     prefs = await SharedPreferences.getInstance();
     stepped.value = prefs.getBool('stepped') ?? true;
+    osd.value = prefs.getBool('osd') ?? true;
   }
 
   toggleStepped() async {
     prefs.setBool('stepped', !stepped.value);
     stepped.value = !stepped.value;
+  }
+
+  toggleOsd(){
+    prefs.setBool('osd', !osd.value);
+    osd.value = !osd.value;
   }
 
   void showTips(BuildContext context){
@@ -100,7 +107,7 @@ class Controller extends GetxController {
 
   void updateGamma({bool onClose=false}){
     setGamma(gamma.value);
-    if(!onClose){
+    if(!onClose && osd.value){
       showOsd(gamma.value.toStringAsFixed(2).toNativeUtf8());
     }
   }

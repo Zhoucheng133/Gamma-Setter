@@ -77,6 +77,7 @@ class _ContentViewState extends State<ContentView> {
             left: 20,
             right: 20,
             child: Column(
+              spacing: 5,
               crossAxisAlignment: .start,
               children: [
                 Row(
@@ -85,15 +86,27 @@ class _ContentViewState extends State<ContentView> {
                     Checkbox(
                       splashRadius: 0,
                       value: controller.stepped.value, 
-                      onChanged: (val){
-                        toggleStepped();
-                      }
+                      visualDensity: VisualDensity.compact,
+                      onChanged: (val)=>toggleStepped()
                     ),
                     GestureDetector(
-                      onTap: (){
-                        toggleStepped();
-                      },
+                      onTap: ()=>toggleStepped(),
                       child: Text("Show step marks")
+                    )
+                  ],
+                ),
+                Row(
+                  mainAxisSize: .min,
+                  children: [
+                    Checkbox(
+                      splashRadius: 0,
+                      value: controller.osd.value, 
+                      visualDensity: VisualDensity.compact,
+                      onChanged: (val)=>controller.toggleOsd(),
+                    ),
+                    GestureDetector(
+                      onTap: ()=>controller.toggleOsd(),
+                      child: Text("Show OSD when gamma is changed")
                     )
                   ],
                 ),
