@@ -96,8 +96,10 @@ class Controller extends GetxController {
     }
   }
 
-  void updateGamma(){
+  void updateGamma({bool onClose=false}){
     setGamma(gamma.value);
-    showOsd(gamma.value.toStringAsFixed(2).toNativeUtf8());
+    if(!onClose){
+      showOsd(gamma.value.toStringAsFixed(2).toNativeUtf8());
+    }
   }
 }

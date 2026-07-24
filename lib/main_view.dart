@@ -107,7 +107,7 @@ class _MainViewState extends State<MainView> with WindowListener {
     bool isPreventClose = await windowManager.isPreventClose();
     if(isPreventClose){
       controller.gamma.value = 0.0;
-      controller.updateGamma();
+      controller.updateGamma(onClose: true);
       await windowManager.setPreventClose(false);
       await windowManager.close();
     }
