@@ -18,36 +18,15 @@ class _MainViewState extends State<MainView> with WindowListener {
   final controller= Get.find<Controller>();
 
   Future<void> initHotKey() async {
-    HotKey reduceGamma = HotKey(
-      key: PhysicalKeyboardKey.arrowLeft,
-      modifiers: [HotKeyModifier.control],
+    HotKey resetGamma = HotKey(
+      key: PhysicalKeyboardKey.keyR,
+      modifiers: [HotKeyModifier.control, HotKeyModifier.alt],
       scope: HotKeyScope.inapp,
     );
     await hotKeyManager.register(
-      reduceGamma,
+      resetGamma,
       keyDownHandler: (hotKey) async {
-        if(controller.gamma.value<=-0.5){
-          return;
-        }
-        double fixedValue = double.parse((controller.gamma.value-0.05).toStringAsFixed(2));
-        controller.gamma.value=fixedValue;
-        controller.updateGamma();
-      },
-    );
-
-    HotKey increaseGamma = HotKey(
-      key: PhysicalKeyboardKey.arrowRight,
-      modifiers: [HotKeyModifier.control],
-      scope: HotKeyScope.inapp,
-    );
-    await hotKeyManager.register(
-      increaseGamma,
-      keyDownHandler: (hotKey) async {
-        if(controller.gamma.value>=0.5){
-          return;
-        }
-        double fixedValue = double.parse((controller.gamma.value+0.05).toStringAsFixed(2));
-        controller.gamma.value=fixedValue;
+        controller.gamma.value=0;
         controller.updateGamma();
       },
     );
