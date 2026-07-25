@@ -7,7 +7,8 @@
 ![License](https://img.shields.io/badge/License-MIT-dark_green)
 
 Gamma Setter is a simple app for adjusting your monitor's gamma.  
-The core module is written in Rust and available [HERE](https://github.com/Zhoucheng133/Gamma-Setter-Core).
+The core module is written in Rust and available [HERE](https://github.com/Zhoucheng133/Gamma-Setter-Core).  
+OSD module is written in Go and available [HERE](https://github.com/Zhoucheng133/Windows-OSD). 
 
 Inspired by [HotKey-Gamma](https://github.com/wasupandceacar/HotKey-Gamma).  
 Supports Windows only.
