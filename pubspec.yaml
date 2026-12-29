@@ -11,7 +11,6 @@ dependencies:
   flutter:
     sdk: flutter
   get: ^4.7.3
-  msix: ^3.16.12
   package_info_plus: ^9.0.0
   url_launcher: ^6.3.2
   window_manager: ^0.5.1
@@ -32,15 +31,3 @@ flutter:
     - family: "PuHui"
       fonts:
         - asset: fonts/AlibabaPuHuiTi-3-Regular.ttf
-
-msix_config:
-  display_name: Gamma Setter
-  publisher_display_name: ZhouCheng
-  identity_name: ZhouCheng.GammaSetter
-  msix_version: 0.1.2.0
-  logo_path: assets/icon.png
-  trim_logo: false
-  capabilities: internetClient
-  languages: en-us
-  publisher: # Publisher HERE
-  store: true
