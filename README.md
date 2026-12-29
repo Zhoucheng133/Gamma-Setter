@@ -34,9 +34,8 @@ Supports Windows only.
 
 ## Build on Your PC
 
-You should install Rust, go and Flutter on your PC.
+Install Rust, Go, a C compiler for cgo (such as MinGW-w64 GCC), and Flutter.
 
-1. Build the core module following the instructions in [Gamma-Setter-Core](https://github.com/Zhoucheng133/Gamma-Setter-Core).
-2. Build the core module following the instructions in [Windows-OSD](https://github.com/Zhoucheng133/Windows-OSD).
-3. Replace `windows/core.dll` (from Gamma-Setter-Core) and `windows/osd.dll` (from Windows-OSD)
-4. Build the app with the command `flutter build windows`.
+1. Initialize the submodules with `git submodule update --init --recursive`.
+2. Run `.\build_modules.cmd` from the project root to build both modules and replace `windows/core.dll` and `windows/osd.dll`.
+3. Build the app with `flutter build windows`.
