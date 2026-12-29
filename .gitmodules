@@ -1,0 +1,6 @@
+[submodule "core"]
+	path = core
+	url = https://github.com/Zhoucheng133/Gamma-Setter-Core
+[submodule "osd"]
+	path = osd
+	url = https://github.com/Zhoucheng133/Windows-OSD
